@@ -1,49 +1,121 @@
 
-# EX 5C Graph coloring
+# EX 5C – Graph Coloring using Backtracking
+
 ## DATE:
+20/12/2026
+
 ## AIM:
-To write a Java program to for given constraints.
-Problem Description:
-In a hilly region, several radio towers are installed to provide communication services. However, due to signal interference, two adjacent towers (i.e., in communication range of each other) must not use the same frequency channel.
-
-You are given N radio towers and their communication ranges represented as an undirected graph. Your task is to assign channels (colors) to these towers using at most M channels such that no two adjacent towers use the same channel.
-
-Write a program to determine if such an assignment is possible or not.
-
-Input Format:
-First line contains two integers: N (number of towers), and M (number of available frequency channels).
-
-Next line contains an integer E — number of edges representing the communication range.
-
-Next E lines contain two integers u and v — representing that tower u and tower v are within range (0-based index).
-
-Output Format:
-Print "YES" if it's possible to assign frequencies to towers such that no two adjacent towers have the same frequency.
-
-Otherwise, print "NO".
-
-<img width="182" height="440" alt="image" src="https://github.com/user-attachments/assets/b32078a2-c79d-4a25-88c4-e51144b5456f" />
-
+To write a Java program to determine whether an undirected graph can be colored using at most M colors such that no two adjacent vertices have the same color.
 
 ## Algorithm
-1. 
-2. 
-3. 
-4.  
-5.   
+1. Read the number of vertices `N`, available colors `M`, and number of edges `E`.
+2. Create an adjacency matrix to represent the undirected graph.
+3. Assign a color to each vertex starting from the first vertex.
+4. Before assigning a color, check whether any adjacent vertex already has the same color. If safe, assign the color and recursively process the next vertex.
+5. If all vertices are successfully colored, print "YES". Otherwise, backtrack and try other colors. If no valid coloring exists, print "NO".
 
 ## Program:
-```
+```java
 /*
-Program to implement Reverse a String
-Developed by: 
-Register Number:  
+Program to implement Graph Coloring using Backtracking
+Developed by: Suryakumar M
+Register Number: 212224040340
 */
+
+import java.util.Scanner;
+
+public class Main {
+
+    static int[][] graph;
+    static int[] color;
+    static int n, m;
+
+    static boolean isSafe(int vertex, int c) {
+        for (int i = 0; i < n; i++) {
+            if (graph[vertex][i] == 1 && color[i] == c) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    static boolean graphColoring(int vertex) {
+        if (vertex == n) {
+            return true;
+        }
+
+        for (int c = 1; c <= m; c++) {
+            if (isSafe(vertex, c)) {
+                color[vertex] = c;
+
+                if (graphColoring(vertex + 1)) {
+                    return true;
+                }
+
+                color[vertex] = 0;
+            }
+        }
+
+        return false;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        n = sc.nextInt();
+        m = sc.nextInt();
+
+        int e = sc.nextInt();
+
+        graph = new int[n][n];
+        color = new int[n];
+
+        for (int i = 0; i < e; i++) {
+            int u = sc.nextInt();
+            int v = sc.nextInt();
+
+            graph[u][v] = 1;
+            graph[v][u] = 1;
+        }
+
+        if (graphColoring(0)) {
+            System.out.println("YES");
+        } else {
+            System.out.println("NO");
+        }
+
+        sc.close();
+    }
+}
 ```
 
 ## Output:
+```text
+Input:
+4 3
+5
+0 1
+0 2
+1 2
+1 3
+2 3
 
+Output:
+YES
+```
 
+**Example 2 – Not possible:**
+```text
+Input:
+3 2
+3
+0 1
+1 2
+2 0
+
+Output:
+NO
+```
 
 ## Result:
-The program successfully implemented and the expected output is verified.
+The Java program was successfully executed to implement Graph Coloring using Backtracking. It correctly determined whether the graph could be colored using at most M colors without assigning the same color to adjacent vertices.
