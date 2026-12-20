@@ -7,6 +7,9 @@
 ## AIM:
 To write a Java program to find the Minimum Spanning Tree (MST) of a weighted undirected graph using Boruvka's Algorithm.
 
+<img width="292" height="235" alt="image" src="https://github.com/user-attachments/assets/f46acb55-5ef0-48b6-87b4-b52cdfe74516" />
+
+
 ## Algorithm
 1. Read the number of vertices and edges, along with the source, destination, and weight of each edge.
 2. Initially, consider every vertex as a separate component.
