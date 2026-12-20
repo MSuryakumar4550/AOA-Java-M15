@@ -7,6 +7,9 @@
 ## AIM:
 To write a Java program to assign one of four flower types to each garden such that no two connected gardens have the same flower type.
 
+<img width="177" height="292" alt="image" src="https://github.com/user-attachments/assets/26f9a147-a6aa-404a-80c8-11f738954fe4" />
+
+
 ## Algorithm
 1. Read the number of gardens `n` and the number of paths `m`.
 2. Create an adjacency list to represent the bidirectional connections between gardens.
