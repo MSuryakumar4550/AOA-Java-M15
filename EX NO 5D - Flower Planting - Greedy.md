@@ -1,49 +1,92 @@
 
-# EX 5D Flower Planting.
+# EX 5D – Flower Planting using Greedy Algorithm
+
 ## DATE:
+20/12/2026
+
 ## AIM:
-To write a Java program to for given constraints.
-You are given n gardens, labelled from 1 to n.
-
-You also have a list called paths, where each element paths[i] = [xi, yi] represents a bidirectional road connectingthe  garden xi and garden yi.
-
-You want to plant one flower in each garden, and there are exactly 4 types of flowers labelled as 1, 2, 3, and 4.
-
-Your goal is to plant flowers such that:
-
-No two connected gardens (i.e., connected via a path) have the same flower type.
-
-Return any valid flower assignment as an array where:
-
-answer[i] is the flower type planted in the (i+1) ᵗʰ garden
-
-It is guaranteed that:
-
-No garden is connected to more than 3 other gardens
-
-A valid flower assignment always exists
-
-<img width="177" height="292" alt="image" src="https://github.com/user-attachments/assets/36aa40cb-1cdd-4746-b1a6-fc51ce6e96aa" />
+To write a Java program to assign one of four flower types to each garden such that no two connected gardens have the same flower type.
 
 ## Algorithm
-1. 
-2. 
-3. 
-4.  
-5.   
+1. Read the number of gardens `n` and the number of paths `m`.
+2. Create an adjacency list to represent the bidirectional connections between gardens.
+3. Initialize an answer array with zeros, where each position represents the flower type of a garden.
+4. Traverse each garden and mark the flower types already used by its neighboring gardens. Assign the smallest available flower type from 1 to 4.
+5. Display the flower type assigned to each garden.
 
 ## Program:
-```
+```java
 /*
-Program to implement Reverse a String
-Developed by: 
-Register Number:  
+Program to solve Flower Planting using Greedy Algorithm
+Developed by: Suryakumar M
+Register Number: 212224040340
 */
+
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int m = sc.nextInt();
+
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+
+        for (int i = 0; i <= n; i++) {
+            adj.add(new ArrayList<>());
+        }
+
+        for (int i = 0; i < m; i++) {
+            int x = sc.nextInt();
+            int y = sc.nextInt();
+
+            adj.get(x).add(y);
+            adj.get(y).add(x);
+        }
+
+        int[] answer = new int[n + 1];
+
+        for (int i = 1; i <= n; i++) {
+
+            boolean[] used = new boolean[5];
+
+            for (int neighbor : adj.get(i)) {
+                used[answer[neighbor]] = true;
+            }
+
+            for (int flower = 1; flower <= 4; flower++) {
+                if (!used[flower]) {
+                    answer[i] = flower;
+                    break;
+                }
+            }
+        }
+
+        for (int i = 1; i <= n; i++) {
+            System.out.print(answer[i] + " ");
+        }
+
+        System.out.println();
+
+        sc.close();
+    }
+}
 ```
 
 ## Output:
+```text
+Input:
+3
+3
+1 2
+2 3
+3 1
 
-
+Output:
+1 2 3
+```
 
 ## Result:
-The program successfully implemented and the expected output is verified.
+The Java program was successfully executed to implement the Flower Planting problem using the Greedy Algorithm, and a valid flower assignment was verified.
